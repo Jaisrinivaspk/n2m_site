@@ -1,0 +1,263 @@
+PAINT PROTECTION — THE TWO COMPARISON IMAGES
+Used by src/components/sections/CeramicShowcase.jsx (the "Water is the test"
+section). Drop the finished files at:
+
+    public/assets/protection-uncoated.jpg
+    public/assets/protection-coated.jpg
+
+then set those paths in PHOTO at the top of CeramicShowcase.jsx. Until they
+exist the section draws the comparison in CSS instead.
+
+
+=====================================================================
+READ THIS FIRST — WHY THE COATED FRAME IS THE HARD ONE
+=====================================================================
+
+A water bead is a sphere, and a sphere reflects a small picture of whatever
+is around it. In a dark studio lit only by two narrow strip lights there is
+almost nothing for a bead to reflect, so a physically honest bead in that
+room comes out as a dark lump with two pinpricks in it. That is why a coated
+frame generated against a very dark scene keeps returning what looks like
+dust or water spots. The model is not misunderstanding; it is being accurate.
+
+Every real ceramic-coating beading photograph you have ever admired was shot
+under a BROAD light: an overcast sky, a big diffuser, a softbox the size of a
+door. That is what puts a highlight on every single droplet and makes the
+panel look like it is covered in jewels.
+
+So the lighting has to serve both frames. Two long strip lights give the
+panel its drama and its reflections; a large, dim, diffused source above the
+panel gives every droplet something to catch. The soft source is deliberately
+weak — it must not lift the blacks or flatten the contrast, it exists only so
+that anything curved picks up a highlight.
+
+Two ways to get there:
+
+  PATH 1 — keep the uncoated frame you already have, and edit it. Cheapest,
+  but you are fighting the lighting, so expect several rounds. Use PROMPT B1.
+
+  PATH 2 — regenerate both frames as a matched pair with lighting that serves
+  beading from the start. More work, much better odds. Use PROMPT A2 then B2.
+  Recommended.
+
+Judge every result SHRUNK TO 600 PIXELS WIDE. That is the size it appears at
+on the page, a 3x downscale from a 2000px render, and droplets that look fine
+at full size disappear completely at display size. This has been the single
+most common reason a frame fails in practice.
+
+
+=====================================================================
+THE ANATOMY OF A BEAD — the paragraph that does the real work
+=====================================================================
+
+Reused verbatim in B1 and B2 below. Keep it intact; it is the difference
+between jewels and dirt.
+
+    Each droplet is a clear dome of water sitting ON TOP of the paint, not a
+    stain in it. Its optics, in the order the eye notices them: a small,
+    intensely bright white specular dot high on the upper left of the dome,
+    pinhead-sized relative to the drop, where light reflects off its curved
+    surface; a bright thin continuous crescent of light hugging the inside of
+    its lower right edge, where light that entered the drop bends and exits
+    at a shallow angle, brighter than anything else in the droplet and the
+    single thing that makes it read as water; a softer second pool of light
+    at the very base where the dome acts as a lens and concentrates light
+    onto the paint underneath; a centre that stays dark because you are
+    looking through clear water at black paint, but glassy and deep with a
+    crisp edge, never a flat grey smudge; and a narrow soft contact shadow
+    hugging the base on its lower side, which is what anchors the drop to the
+    surface instead of letting it float.
+
+    Vary the sizes hard. Across the panel there should be roughly a dozen
+    large domes 10 to 16 mm across that have slumped slightly under their own
+    weight into low ovals, perhaps forty mid-size beads 4 to 9 mm that are
+    close to hemispherical, and a scatter of 1 to 3 mm beads filling between
+    them. The large ones are the subject of the photograph and must be
+    unmistakable at a glance. Spread them across the whole panel, not only
+    along the light reflections. The paint between them is dry, and visibly
+    so.
+
+
+=====================================================================
+PATH 1 — PROMPT B1: edit the uncoated frame you already have
+=====================================================================
+
+Attach the UNCOATED image (not any previous coated attempt — those have
+already drifted). Send:
+
+----------------------------------------------------------------------
+Keep this photograph exactly as it is. Do not change the camera angle, the
+framing, the crop, the car, the paint colour or its metallic grain, the
+vertical panel shut line on the right, or the body crease running through the
+lower half.
+
+Keep the two bright LED strip-light reflections exactly where they are and
+exactly the width and softness they are now. Do not make them thinner,
+harder, doubled or brighter.
+
+Add one thing to the lighting and nothing else: a large, soft, dim diffused
+light source filling the space above the panel just out of frame. It is weak.
+It must not lift the blacks, flatten the contrast or cast a second set of
+reflections. It exists only so that anything curved on this panel picks up a
+small highlight.
+
+Now change the water, in two steps.
+
+First remove all of it: every running rivulet, every vertical drip, every
+streak, every flat clinging film, every scattered droplet — and every dried
+water spot, mineral ring, limescale mark, haze, smear and patch of residue,
+including the ones on the far panel beyond the shut line. The paint is left
+not merely dry but spotlessly clean, because it has just been coated and
+there is nothing on it at all. The two strip-light reflections read as clean
+hard unbroken bands over bare paint.
+
+Then put water back as beads and nothing else. This is the classic
+hydrophobic water beading macro photograph of a freshly ceramic-coated panel.
+
+[PASTE THE ANATOMY OF A BEAD PARAGRAPHS HERE]
+
+A few of the largest domes may sit with a short clean dry trail behind them
+where they have begun to run.
+
+Do not render the droplets as dark dots, grey specks, dirt, dust or stains.
+Do not produce a fine even mist of tiny identical droplets. Do not let the
+droplets sit only on the light reflections. Do not leave or add any dried
+water spots, mineral rings, limescale, haze, smears or residue anywhere in
+the frame — a coated panel showing water spots contradicts the whole point of
+the comparison. Do not add soap, foam, rainbow or oil-slick colour, or lens
+flare.
+
+Deep blacks, neutral white balance, high contrast, premium commercial product
+photography, macro sharpness on the beads. Same aspect ratio.
+----------------------------------------------------------------------
+
+If it drifts, feed its own output back with: "This is close. Restore the
+panel, the shut line and the two light reflections to match the reference
+image exactly, and keep only the beaded water. Make the beads larger and
+brighter."
+
+
+=====================================================================
+PATH 2 — the matched pair, generated together  (recommended)
+=====================================================================
+
+Generate A2 first. Then feed A2 back in as the reference for B2, changing
+only the water. Reuse the seed if the tool offers one.
+
+The shared scene, identical in both:
+
+    Tight editorial photograph of the rear door and quarter panel of a modern
+    sedan in graphite-black metallic paint, in a dark detailing studio. 50mm
+    lens, camera slightly above the panel and turned about 25 degrees to it so
+    the surface sweeps across the frame. A vertical panel shut line enters the
+    frame on the right third; a soft body crease runs through the lower third.
+    Two long overhead LED strip lights reflect in the paint as parallel bands
+    running diagonally across it, thick and soft-edged. Above the panel and
+    just out of frame there is also a large, dim, diffused light source — weak
+    enough that the blacks stay deep and the contrast stays high, present only
+    so that anything curved on the panel catches a small highlight. Everything
+    beyond the panel falls away into near-black. Deep blacks, neutral white
+    balance, high contrast, premium commercial product photography, sharp
+    throughout.
+
+PROMPT A2 — UNCOATED, add to the shared scene:
+
+    The panel is wet and the water has nothing to hold it back. It lies in one
+    continuous flat film with ragged irregular edges, clinging and sagging
+    rather than running, breaking into wide shallow puddles far broader than
+    they are deep, with long thin rivulets drawn down the panel by gravity.
+    Scattered across the drier areas are dried mineral rings left where
+    earlier drops evaporated where they sat. Faint dirt streaks trail
+    downward where the sheeting water has dragged grime with it. The
+    reflections of the strip lights are broken up, wobbled and diffused by
+    the uneven wet film lying over them.
+    No people, no text, no logos, no badges, no number plates, no soap suds or
+    foam, no rainbow or oil-slick colour, no lens flare, no visible
+    photographer reflection, no CGI gloss.
+    Aspect ratio 3:2.
+
+PROMPT B2 — COATED, attach A2 and send:
+
+    Keep this photograph exactly as it is — same camera angle, framing, crop,
+    car, paint colour and grain, same shut line, same body crease, same two
+    strip-light reflections at the same width and softness, same lighting.
+    Change only the water.
+
+    Remove every trace of the film, the rivulets, the streaks and the drips,
+    and every dried water spot, mineral ring, limescale mark, haze, smear and
+    patch of residue with them — including the ones on the far panel beyond
+    the shut line. The paint is left not merely dry but spotlessly clean,
+    because it has just been coated and there is nothing on it at all. The
+    two strip-light reflections read as clean hard unbroken bands over bare
+    paint.
+
+    Then put water back as beads and nothing else. This is the classic
+    hydrophobic water beading macro photograph of a freshly ceramic-coated
+    panel.
+
+    [PASTE THE ANATOMY OF A BEAD PARAGRAPHS HERE]
+
+    A few of the largest domes may sit with a short clean dry trail behind
+    them where they have begun to run.
+
+    Do not render the droplets as dark dots, grey specks, dirt, dust or
+    stains. Do not produce a fine even mist of tiny identical droplets. Do
+    not let the droplets sit only on the light reflections. Do not leave or
+    add any dried water spots, mineral rings, limescale, haze, smears or
+    residue anywhere in the frame — a coated panel showing water spots
+    contradicts the whole point of the comparison. Do not add soap, foam,
+    rainbow or oil-slick colour, or lens flare.
+    Aspect ratio 3:2.
+
+
+=====================================================================
+CHECKING THE PAIR
+=====================================================================
+
+Flip between them at full size:
+  - the two light bands start and end at the same points and are the same
+    thickness and softness in both
+  - the shut line sits at the same place across the frame
+  - the crease crosses at the same height
+  - the paint tone has not shifted warmer or cooler
+  - nothing new has appeared in the background
+
+Then go over the COATED frame alone, hunting for white marks. It must carry
+no dried water spots, mineral rings, haze, smears or residue anywhere —
+including the far panel beyond the shut line, which is easy to skip because
+the beads pull the eye away from it. This matters more than it looks: the
+captions in the section say a coated panel leaves nothing behind to dry into
+a mark, so a single ring on that side argues against the service the section
+is selling, and anyone who knows paint will spot it.
+
+Then shrink both to 600px wide and look again. If the beads stop reading as
+water at that size, the frame has failed regardless of how good it looks at
+full resolution.
+
+Finally crop the generator watermark off BOTH frames using the identical
+rectangle and export both at the same pixel dimensions. A crop that differs
+between the two reintroduces exactly the mismatch this method exists to
+avoid.
+
+
+=====================================================================
+IF BEADING WILL NOT COME OUT AT ALL
+=====================================================================
+
+The comparison still works with the coated frame showing water SHEETING OFF
+in one clean sheet, leaving dry paint behind it, rather than beading. It is
+far easier to generate against this lighting and it is still true to what a
+coating does. The captions in CeramicShowcase.jsx would need rewording from
+"it pulls into beads and leaves" to something about the water leaving in one
+sheet and the panel drying clean. Ask and I will rewrite them.
+
+
+=====================================================================
+BEFORE THESE GO LIVE
+=====================================================================
+
+Generated images are illustrations of how a coating behaves, not evidence of
+work this workshop has done. The site's demo banner covers that for now. The
+section copy is written to describe the physics and never claims the cars are
+N2M's own — keep it that way, or replace both frames with photographs of real
+jobs, which would be better anyway.

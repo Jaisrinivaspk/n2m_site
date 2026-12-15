@@ -1,0 +1,216 @@
+THE TEN SERVICE IMAGES
+Used by the services strip under the instrument cluster, and by the service
+cards and service pages wherever a photograph is wanted. Drop each file at:
+
+    public/assets/service-<id>.jpg
+
+then set "image": "/assets/service-<id>.jpg" on that service in
+content/services.json. Until a service has one, the generated artwork keeps
+standing in — nothing breaks while the set is half finished, so they can be
+done a few at a time.
+
+Service ids, in strip order:
+    mechanical-diagnostics   general-service        painting-bodywork
+    ceramic-coating          detailing              ecu-tuning
+    modifications            interior-upgrades      electrical-ac
+    accessories
+
+
+=====================================================================
+HOW TO USE THIS FILE
+=====================================================================
+
+Every prompt is HOUSE STYLE + its own SUBJECT paragraph + NEGATIVES. Paste
+all three parts as one prompt. The house style block is identical every time
+and is what makes ten separate images read as one commissioned set rather
+than ten stock photos — do not improvise on it between images, or the strip
+will look like a pile of downloads.
+
+Generate at 4:3, around 1600 x 1200. The tiles display about 300px wide, so
+anything beyond that is wasted weight; 1600 gives room to crop later.
+
+Do these in one sitting if you can. Models drift between sessions, and the
+set hangs together or it does not.
+
+
+=====================================================================
+HOUSE STYLE  —  paste at the top of all ten
+=====================================================================
+
+Premium automotive editorial photograph, shot inside a dark detailing and
+repair workshop at night. Near-black surroundings with everything beyond the
+subject falling away into shadow. One cool white key light raking across the
+subject from the upper left, and a single warm amber accent light deep in the
+background throwing a soft glow — no other sources. Deep blacks, neutral
+whites, high contrast, no colour cast. Shot on an 85mm lens at a wide
+aperture: the subject is sharp and the background dissolves. Close in on the
+work itself rather than showing the whole car or the whole room. Clean,
+expensive, restrained — a commercial photograph for a workshop that charges
+properly, not a stock photo of a garage.
+
+
+=====================================================================
+THE TEN SUBJECTS
+=====================================================================
+
+01  mechanical-diagnostics
+A diagnostic tablet held in gloved hands, its screen glowing with live
+engine data — graphs and numeric readouts, no legible words. The OBD cable
+runs out of frame toward a dashboard. Behind it, the shapes of an open engine
+bay dissolve into shadow. The light catches the edge of the tablet and the
+knuckles of the gloves.
+
+02  general-service
+Golden fresh oil pouring in a clean unbroken stream into a funnel seated in a
+rocker cover, caught mid-pour so the stream is sharp and the surface tension
+reads. A new oil filter and a fresh sump washer sit on a clean cloth just
+behind, slightly out of focus. The warm accent light catches the oil.
+
+03  painting-bodywork
+A spray gun laying a wet coat across a car panel inside a paint booth, caught
+mid-pass, with the fine mist hanging in the key light and the wet edge of the
+new paint reflecting hard. Gloved hand on the gun. The panel curves away into
+the dark.
+
+04  ceramic-coating
+A coating applicator block drawing a wet line across dark paint, the fresh
+coating glossier than the surface it is crossing so the line it leaves is
+clearly visible. Gloved fingers holding the block. The panel reflects a long
+strip light as a hard bar. No rainbow sheen, no beading — this is the coating
+going on, not water on it afterwards.
+
+05  detailing
+The head of a dual-action polisher held against dark paint, a thin film of
+compound at its edge, the pad caught still rather than spinning. Gloved hands
+on the machine. A strip light reflects off the corrected paint beside the pad
+as a hard bright bar. Close enough that the foam texture of the pad reads.
+
+06  ecu-tuning
+A laptop open on a folded cloth on a wing or a passenger seat, its screen
+showing a tuning map — a three-dimensional fuel or ignition table and a
+torque curve, no legible words. A cable runs from it down out of frame. The
+screen is the brightest thing in the picture and throws its light onto the
+surface it sits on.
+
+07  modifications
+A wide arch extension being offered up to a car's rear quarter panel, held in
+place by gloved hands while the fit is judged. The flare is in grey primer
+against the car's finished dark paint, so the new piece plainly reads as work
+in progress. Strips of masking tape and fine pencil alignment marks run along
+the body line beneath it. The key light rakes down the join so the gap
+between the two surfaces is the sharpest thing in the frame. The arch curves
+away into shadow.
+
+    Why this one: the service sells body, stance and staged builds, and its
+    tagline is "built around your car, not a catalogue". Primer against
+    finished paint says mid-build rather than bolt-on, and making the gap the
+    sharpest thing in frame is the picture of "final fit and finish" from the
+    service's own included list.
+
+    If a shop prefers to lead with fabrication instead, this works equally
+    well and matches the house style: TIG welding a stainless exhaust
+    section, caught at the moment of the arc — intense white light at the
+    torch tip, heat colours blooming blue and gold across the pipe beside the
+    weld, sparks and shadow everywhere else, gloved hands and torch, no face.
+    It is the more dramatic frame; the arch is the more honest one, because
+    it shows the part of the job the client is actually paying for.
+
+08  interior-upgrades
+A spread of trim samples on a dark surface, fanned and slightly overlapping
+like a dealt hand, with a gloved fingertip resting on one mid-decision. Two
+tones of leather, a piece of perforated hide, a swatch of Alcantara with a
+visible nap, two coils of contrast stitching thread, and a gloss-black
+painted finish chip. The key light rakes low across them so the grain of each
+material, the holes in the perforation and the nap of the Alcantara all read
+distinctly against one another. Far behind and well out of focus, a finished
+door card glows with a sliver of warm ambient lighting.
+
+    Why this one: the service is interior AND exterior, and the thing its
+    own content leads on is "you pick the material and finish from samples
+    before anything is ordered". The samples are the service. The thread and
+    hide carry the interior, the finish chip carries the exterior styling,
+    so one frame covers both halves instead of one.
+
+    The fan matters. Overlapping edges under a raking key give a dozen lit
+    edges and real depth; a flat grid of squares reads as a colour chart.
+
+    If a shop would rather show finished work than the choosing of it, this
+    is the alternative and it matches the house style: a close crop of a
+    freshly trimmed seat in dark leather, the light raking along a line of
+    contrast stitching so every stitch casts its own shadow, with a sliver
+    of warm ambient lighting in the blurred background. It is the prettier
+    frame; the samples are the more useful one, because they say what the
+    customer actually gets to do.
+
+09  electrical-ac
+An air-conditioning manifold gauge set in use, the two dials lit and their
+needles sharp, hoses running away into shadow. Or, equally good: a multimeter
+probe touching a connector pin in a wiring loom, the display lit. Whichever
+you pick, the instrument's face is the brightest thing in frame.
+
+10  accessories
+A macro of a wiring join being made by hand: fine copper strands fanned out
+bright under the key light and twisted into a fused tap, a sleeve of
+heat-shrink pushed back ready to slide over it, a roll of fabric loom tape
+just behind. Gloved fingertips hold the join steady. The copper is the
+brightest thing in the frame and the only warm thing in it. Far behind and
+well out of focus, a dash camera sits on a cloth waiting its turn.
+
+    Why this one: the service sells the wiring, not the gadget — "fitted
+    properly, wired properly", "clean, concealed wiring", "wired cleanly
+    into the car's looms rather than spliced in roughly". Copper is the one
+    material in car electrics that photographs warm and bright, so it gives
+    this frame a legible glowing shape against near-black instead of the
+    grey-on-grey a cable behind a trim panel would have produced. The
+    heat-shrink and loom tape say "concealed" without having to show the
+    concealment.
+
+    WATCH FOR A CLASH WITH 09. If you take the multimeter-probing-a-loom
+    option for electrical-ac, these two become near-identical tiles sitting
+    one apart in the strip. Pick the AC manifold gauges for 09 and leave the
+    loom work to this one.
+
+    The earlier version, if a shop would rather show the fitment than the
+    wiring: gloved hands routing a cable behind a dashboard trim panel
+    carefully lifted away, clips visible, a dash camera waiting on a cloth
+    out of focus. It is the truer picture of the job and the weaker
+    photograph — dark cable, dark trim, dark room, and nothing in it reads
+    at tile size.
+
+
+=====================================================================
+NEGATIVES  —  paste at the bottom of all ten
+=====================================================================
+
+No faces, no people beyond gloved hands and forearms. No text, no readable
+words, no logos, no badges, no brand names, no number plates. No rainbow or
+oil-slick colour. No lens flare. No clutter, no mess, no dirty floor. No
+wide shots of a whole car or a whole workshop. Not a stock photo.
+Aspect ratio 4:3.
+
+
+=====================================================================
+CHECKING THE SET
+=====================================================================
+
+Lay all ten side by side at about 300px wide — the size the strip actually
+shows them — and look for the ones that break the set:
+
+  - any frame noticeably brighter or flatter than the rest
+  - any that drifted warm or cool against the others
+  - any where the subject is too small to read at tile size
+  - any where a logo, a word or a face crept in
+
+Fix those by regenerating with the same house style rather than by editing
+the house style to match them.
+
+
+=====================================================================
+BEFORE THESE GO LIVE
+=====================================================================
+
+These are illustrations of the kind of work, not photographs of work this
+workshop has done. Nothing in the site copy claims otherwise and the demo
+banner covers it for now. If the client can photograph their own bays, use
+those instead — the house style block above doubles as a lighting brief for
+a real shoot, and real work always beats a good render.

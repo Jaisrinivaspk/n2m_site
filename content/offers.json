@@ -1,0 +1,57 @@
+{
+  "_readme": "Offers hide themselves automatically once endDate passes, or when active is false. discountType: percent | fixed. All values below are DEMO placeholders.",
+
+  "offers": [
+    {
+      "id": "service-promo",
+      "name": "General Service Offer",
+      "headline": "10% off a full general service",
+      "description": "Discount on a complete general service including oil, filter, fluids and the multi-point inspection.",
+      "serviceId": "general-service",
+      "art": "service",
+      "discountType": "percent",
+      "discountValue": 10,
+      "originalPrice": 3500,
+      "offerPrice": 3150,
+      "startDate": "2026-10-01",
+      "endDate": "2026-12-31",
+      "terms": "DEMO offer, not a real commitment. Confirm current terms on WhatsApp.",
+      "active": true,
+      "limitedPeriod": true
+    },
+    {
+      "id": "detail-combo",
+      "name": "Detailing Package",
+      "headline": "Interior + exterior bundle, ₹500 off",
+      "description": "Interior and exterior detailing booked together as one package.",
+      "serviceId": "detailing",
+      "art": "detailing",
+      "discountType": "fixed",
+      "discountValue": 500,
+      "originalPrice": 3000,
+      "offerPrice": 2500,
+      "startDate": "2026-10-01",
+      "endDate": "2026-11-30",
+      "terms": "DEMO offer, not a real commitment. Confirm current terms on WhatsApp.",
+      "active": true,
+      "limitedPeriod": true
+    },
+    {
+      "id": "ceramic-season",
+      "name": "Festive Ceramic Coating Deal",
+      "headline": "5% off every ceramic coating package",
+      "description": "Seasonal discount applied across all ceramic coating packages.",
+      "serviceId": "ceramic-coating",
+      "art": "ceramic",
+      "discountType": "percent",
+      "discountValue": 5,
+      "originalPrice": null,
+      "offerPrice": null,
+      "startDate": "2026-10-15",
+      "endDate": "2026-12-31",
+      "terms": "DEMO offer, not a real commitment. Confirm current terms on WhatsApp.",
+      "active": true,
+      "limitedPeriod": true
+    }
+  ]
+}

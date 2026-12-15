@@ -1,0 +1,91 @@
+{
+  "_readme": "Edit this file to update the site. Anything with TODO: is a placeholder waiting on real business details. Redeploy after editing.",
+
+  "businessName": "N2M Automotive",
+  "legalName": "N2M Automotive",
+  "tagline": "Built for Every Drive.",
+  "positioning": ["Service", "Repair", "Performance", "Detailing", "Accessories"],
+  "heroHeadline": ["Built for", "Every Drive."],
+  "heroSubline": "From everyday maintenance to concours-level detailing, custom conversions and performance tuning — professional automotive care under one roof in Chennai.",
+  "shortPitch": "Chennai's one-roof automotive workshop for service, repair, performance, detailing and accessories.",
+
+  "phoneDisplay": "98400 18566",
+  "phoneE164": "+919840018566",
+  "whatsapp": "919840018566",
+  "email": "TODO: workshop email address",
+
+  "address": {
+    "line1": "TODO: Workshop address line 1",
+    "line2": "TODO: Area / landmark",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "pincode": "TODO: 600 0XX",
+    "country": "India"
+  },
+  "mapsUrl": "TODO: paste the Google Maps share link for the workshop",
+  "mapsEmbedQuery": "N2M Automotive Chennai",
+  "geo": { "lat": null, "lng": null },
+
+  "hours": [
+    { "days": "Monday – Saturday", "time": "TODO: 09:00 – 20:00" },
+    { "days": "Sunday", "time": "TODO: By appointment" }
+  ],
+
+  "social": {
+    "instagram": "TODO: https://instagram.com/your-handle",
+    "facebook": "",
+    "youtube": "",
+    "googleReviews": ""
+  },
+
+  "stats": [
+    { "value": 10, "suffix": "", "label": "Service categories", "detail": "Everything under one roof" },
+    { "value": 1, "suffix": " roof", "label": "Single workshop", "detail": "No shuttling between vendors" },
+    { "value": 48, "suffix": "h", "label": "Typical turnaround", "detail": "On standard service jobs" },
+    { "value": 100, "suffix": "%", "label": "Quote before work", "detail": "Nothing starts without your approval" }
+  ],
+  "_statsNote": "TODO: replace with real numbers — years in business, cars serviced, repeat customers, team size.",
+
+  "about": {
+    "lead": "TODO: Replace with the real founding story.",
+    "body": [
+      "N2M Automotive brings servicing, repair, performance work, detailing and accessory fitment together in one Chennai workshop, so your car never has to travel between four different vendors to get finished properly.",
+      "TODO: Add the founding year, who runs the workshop, what the team specialises in, and which brands or build types you are known for.",
+      "TODO: Add equipment and certifications — scan tools, paint booth, lifts, coating brand authorisations."
+    ],
+    "values": [
+      { "title": "One roof, start to finish", "body": "Mechanical, cosmetic and performance work handled by one team that stays accountable for the whole car." },
+      { "title": "Quote before spanner", "body": "You see the price and the timeline before any work begins. No surprises at handover." },
+      { "title": "Parts you can verify", "body": "We tell you what is going into your car and why, and you choose the grade that fits your budget." }
+    ]
+  },
+
+  "testimonials": [
+    { "name": "TODO: Customer name", "car": "TODO: Car model", "quote": "TODO: Paste a real review from Google or WhatsApp here.", "rating": 5 },
+    { "name": "TODO: Customer name", "car": "TODO: Car model", "quote": "TODO: Paste a real review here.", "rating": 5 },
+    { "name": "TODO: Customer name", "car": "TODO: Car model", "quote": "TODO: Paste a real review here.", "rating": 5 }
+  ],
+
+  "gallery": [
+    { "id": "bay",       "art": "mechanical", "alt": "Workshop service bay",        "caption": "The workshop",     "span": "wide" },
+    { "id": "detail",    "art": "detailing",  "alt": "Detailing result",            "caption": "Detailing",        "span": "tall" },
+    { "id": "paint",     "art": "painting",   "alt": "Fresh paint job",             "caption": "Painting",         "span": "normal" },
+    { "id": "mods",      "art": "mods",       "alt": "Modified car build",          "caption": "Modifications",    "span": "normal" },
+    { "id": "ceramic",   "art": "ceramic",    "alt": "Ceramic coating gloss",       "caption": "Ceramic coating",  "span": "wide" },
+    { "id": "interior",  "art": "interior",   "alt": "Reupholstered interior",      "caption": "Interior",         "span": "normal" },
+    { "id": "tuning",    "art": "tuning",     "alt": "ECU tuning session",          "caption": "Tuning",           "span": "normal" },
+    { "id": "electrical","art": "electrical", "alt": "Electrical and AC work",      "caption": "Electrical & AC",  "span": "normal" }
+  ],
+  "_galleryNote": "TODO: Drop real photos into public/assets/gallery/ and add \"src\": \"/assets/gallery/name.jpg\" to each item. Until then, generated brand artwork is shown.",
+
+  "heroImage": "/assets/hero.jpg",
+  "showDemoNotice": true,
+  "demoNotice": "Demonstration build — prices, offers and imagery are samples, not commitments.",
+
+  "seo": {
+    "siteUrl": "TODO: https://your-domain.com",
+    "title": "N2M Automotive | Car Service, Detailing, Ceramic Coating & Tuning in Chennai",
+    "description": "N2M Automotive, Chennai: car servicing, mechanical repairs, detailing, ceramic coating, painting, bodywork, ECU tuning, modifications and accessory fitment under one roof. Enquire on WhatsApp.",
+    "keywords": ["car service Chennai", "ceramic coating Chennai", "car detailing Chennai", "ECU tuning Chennai", "car painting Chennai", "car modification Chennai", "car AC repair Chennai"]
+  }
+}

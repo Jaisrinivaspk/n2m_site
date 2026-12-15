@@ -1,0 +1,1180 @@
+@import "tailwindcss";
+
+/* ========================================================================
+   N2M Automotive — design tokens
+   Dark, high-contrast, motorsport. Red is an accent, never a surface.
+   ======================================================================== */
+
+@theme {
+  --color-void: #060608;
+  --color-ink: #0a0a0c;
+  --color-panel: #0f0f12;
+  --color-raised: #16161a;
+  --color-line: #232329;
+  --color-line-bright: #35353d;
+
+  --color-brand: #e31b1b;
+  --color-brand-hot: #ff3131;
+  --color-ember: #ff7a00;
+  --color-amber: #ffc400;
+
+  /* The ramp off the logo's speed bar: a short yellow run through orange,
+     then red for most of the length. */
+  --gradient-flare: linear-gradient(
+    96deg,
+    #ffc400 0%,
+    #ffa400 9%,
+    #ff6a00 20%,
+    #f0421e 33%,
+    #e31b1b 50%,
+    #e31b1b 100%
+  );
+
+  /* Same ramp lifted for small text: #e31b1b lands around 3.5:1 on this
+     background, under the 4.5:1 small-text threshold. This ends brighter. */
+  --gradient-flare-soft: linear-gradient(
+    96deg,
+    #ffc400 0%,
+    #ffab1a 10%,
+    #ff7a2e 22%,
+    #ff5c3c 36%,
+    #ff4a3a 52%,
+    #ff4a3a 100%
+  );
+
+  --color-mist: #a1a1aa;
+  --color-dim: #6b6b75;
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  /* Instrument dials only — drawn from a photograph, not the site face. */
+  --font-gauge: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  --shadow-lift: 0 24px 60px -24px rgb(0 0 0 / 0.9);
+  --shadow-glow: 0 0 60px -12px rgb(227 27 27 / 0.45);
+}
+
+/* ========================================================================
+   Base
+   ======================================================================== */
+
+@layer base {
+  html {
+    background: var(--color-void);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Lenis drives scrolling on capable devices; native smooth is the fallback. */
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-void);
+    color: var(--color-mist);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-bright) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-line-bright);
+    border: 2px solid var(--color-ink);
+    border-radius: 99px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand);
+  }
+
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ========================================================================
+   Typography
+   ======================================================================== */
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+/* The hero headline tracks wider still, as in the reference. */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.02;
+  letter-spacing: 0.14em;
+  color: #fff;
+}
+
+/* Yellow-to-red display text, taken from the logo's speed bar. Only for
+   large type — at small sizes the ramp muddies and the red end loses
+   contrast against the page. */
+@utility text-flare {
+  background-image: var(--gradient-flare);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* For small type, where the full ramp's red end is too dark to read. */
+@utility text-flare-soft {
+  background-image: var(--gradient-flare-soft);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-amber);
+}
+
+@utility spec {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+/* Fluid display sizes — these carry the whole layout, so they are tokens too. */
+@utility text-hero {
+  font-size: clamp(1.9rem, 5.4vw, 4.9rem);
+}
+@utility text-section {
+  font-size: clamp(1.5rem, 3.3vw, 2.75rem);
+}
+@utility text-sub {
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+/* ========================================================================
+   Surfaces and texture
+   ======================================================================== */
+
+@utility stripe {
+  background: linear-gradient(90deg, var(--color-amber), var(--color-ember), var(--color-brand));
+}
+
+@utility stripe-v {
+  background: linear-gradient(180deg, var(--color-amber), var(--color-ember), var(--color-brand));
+}
+
+/* Woven carbon-fibre texture, pure CSS. */
+@utility carbon {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.028) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.028) 0 2px, transparent 2px 4px);
+  background-size: 6px 6px;
+}
+
+@utility checker {
+  background-image: repeating-conic-gradient(#fff 0 25%, transparent 0 50%);
+  background-size: 56px 56px;
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Film grain, animated. Sits above content at very low opacity. */
+@utility grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.6s steps(2) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-3%, 2%); }
+  100% { transform: translate(2%, -3%); }
+}
+
+/* Hairline panel used across cards. */
+@utility panel-edge {
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, var(--color-panel), var(--color-ink));
+}
+
+/* ========================================================================
+   Buttons
+   ======================================================================== */
+
+@utility btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.95rem 2rem;
+  /* A refined radius rather than a full capsule: at this width a pill
+     reads as a bubble, especially once the label wraps. */
+  border-radius: 0.85rem;
+  /* The label and its icon must stay on one line — wrapping was what turned
+     these into tall blobs. */
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.35s var(--ease-out-expo),
+    border-color 0.35s,
+    background-color 0.35s;
+  cursor: pointer;
+}
+/* Wipe fill on hover. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-101%);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateX(0);
+}
+
+@utility btn-red {
+  background: var(--color-brand);
+  color: #fff;
+}
+.btn-red::before {
+  background: #fff;
+}
+.btn-red:hover {
+  color: var(--color-brand);
+}
+
+@utility btn-wa {
+  background: #1fa855;
+  color: #fff;
+}
+.btn-wa::before {
+  background: #fff;
+}
+.btn-wa:hover {
+  color: #0d7a39;
+}
+
+@utility btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.22);
+  color: #fff;
+  background: transparent;
+}
+.btn-ghost::before {
+  background: #fff;
+}
+.btn-ghost:hover {
+  color: #0a0a0c;
+  border-color: #fff;
+}
+
+/* ========================================================================
+   Link underline that draws in
+   ======================================================================== */
+
+@utility link-draw {
+  position: relative;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.link-draw:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ========================================================================
+   Instrument cluster — housing material and schematic animation.
+
+   The dial faces themselves are SVG (src/components/cluster/ClusterGauge.jsx).
+   What lives here is the dashboard the dials are set into, and the keyframes
+   the centre schematics run on.
+   ======================================================================== */
+
+/* ---- Housing -------------------------------------------------------- */
+
+/* The moulded shell. Layered gradients rather than one flat fill: a lit top
+   edge, a mid body that falls away, and a darker lower half, which is what
+   makes an injection-moulded surface read as curved. */
+@utility cockpit-shell {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.07) 0, transparent 7%),
+    linear-gradient(177deg, #1e1f23 0%, #141518 26%, #0c0c0e 62%, #09090a 100%);
+}
+
+/* Brushed aluminium trim, for the bezel frames and the top rail. */
+@utility cockpit-trim {
+  background: linear-gradient(
+    103deg,
+    #c9cbd0 0%,
+    #6c6e74 11%,
+    #2e2f34 27%,
+    #595b61 43%,
+    #26272b 58%,
+    #7e8086 76%,
+    #35363b 90%,
+    #9b9da3 100%
+  );
+}
+
+/* The recess each dial is sunk into. */
+@utility cockpit-well {
+  background: radial-gradient(circle at 42% 32%, #151518 0%, #0a0a0c 58%, #050506 100%);
+  box-shadow:
+    inset 0 2px 10px rgb(0 0 0 / 0.95),
+    inset 0 -1px 2px rgb(255 255 255 / 0.05),
+    0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* Glass over the whole cluster: one broad diagonal sheet, barely there. */
+@utility cockpit-glass {
+  background: linear-gradient(
+    168deg,
+    rgb(255 255 255 / 0.065) 0%,
+    rgb(255 255 255 / 0.018) 22%,
+    transparent 46%,
+    rgb(255 255 255 / 0.012) 84%,
+    rgb(255 255 255 / 0.03) 100%
+  );
+}
+
+/* Carbon weave for the centre console face. */
+@utility cockpit-carbon {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.022) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.022) 0 2px, transparent 2px 4px);
+  background-size: 5px 5px;
+}
+
+/* Pointer parallax. The whole stage tilts a degree or two; layers inside it
+   are pushed along Z so they separate as it moves. --px/--py are written by
+   the cluster from a rAF, never through React state. */
+/* perspective-origin deliberately fixed. Tracking it with the pointer looks
+   marginally better and costs a full re-projection of the subtree every frame;
+   the rotation alone carries the effect. */
+@utility cockpit-stage {
+  perspective: 1700px;
+}
+
+@utility cockpit-tilt {
+  transform: rotateX(calc(var(--py, 0) * -1.6deg)) rotateY(calc(var(--px, 0) * 2.2deg));
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* The cluster quantises --px/--py, so the transform changes a handful of
+   times per gesture rather than every frame. This transition is what makes
+   those steps read as continuous motion — and because it is a transition on
+   transform, the compositor runs it without re-rasterising the dials. */
+.cockpit-tilt[data-tracking="1"] {
+  transition: transform 0.22s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+html[data-motion="still"] .cockpit-tilt,
+html[data-motion="still"] .cockpit-stage {
+  transform: none !important;
+  perspective: none !important;
+}
+
+/* Ignition gate. The housing, dial faces and centre display start dark and
+   are brought up by the start-up timeline. Gated on `html.js` for the same
+   reason the scroll reveals are: with no JavaScript the cluster must still
+   render, just without the ceremony. InstrumentCluster carries a 1.2s
+   failsafe for the case where JS runs but the animation bundle never lands. */
+.js .cockpit-ignite {
+  opacity: 0;
+}
+html[data-motion="still"] .cockpit-ignite {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cockpit-ignite {
+    opacity: 1 !important;
+  }
+}
+
+/* ---- Centre schematics ---------------------------------------------- */
+
+@keyframes sch-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sch-flow {
+  to { stroke-dashoffset: -0.32; }
+}
+@keyframes sch-blip {
+  0%, 100% { opacity: 0.22; }
+  48% { opacity: 1; }
+}
+@keyframes sch-spin {
+  to { transform: rotate(360deg); }
+}
+/* Dual-action: the head spins on its own axis while the whole plate orbits. */
+@keyframes sch-orbit {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(5px, -3px); }
+  50%  { transform: translate(0, 4px); }
+  75%  { transform: translate(-5px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes sch-gloss {
+  0%        { transform: translateX(0); }
+  55%, 100% { transform: translateX(300px); }
+}
+@keyframes sch-rise {
+  from { opacity: 0; transform: translateY(7px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes sch-fade-out {
+  0%, 35% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+@keyframes sch-slide-in {
+  from { opacity: 0; transform: translateX(26px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes sch-drop-in {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Offscreen or reduced motion: hold the finished frame, run nothing. */
+[data-sch="paused"] * {
+  animation-play-state: paused !important;
+}
+[data-sch="still"] * {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
+  opacity: 1;
+}
+
+/* ========================================================================
+   Entrance — pure-CSS first-paint reveal.
+
+   The reveal primitives below hand their start state to GSAP, which arrives
+   one dynamic import late (~1.2s). That is invisible for scroll-triggered
+   content far down the page, but above the fold it meant the page painted
+   and then sat with its headline, buttons and rails at `opacity: 0` for
+   most of a second before everything snapped in together.
+
+   These animate instead of waiting: the keyframes start on the frame the
+   element paints, so the hero choreographs itself with no JS, no chunk and
+   no font-metrics measurement. The delay is a custom property, so a server
+   component can stage a whole sequence inline.
+   ======================================================================== */
+
+@keyframes enter-up {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes enter-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes enter-right {
+  from { opacity: 0; transform: translate3d(34px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes enter-left {
+  from { opacity: 0; transform: translate3d(-34px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+/* A line swinging up out of its mask — what SplitText was doing, but on the
+   lines the markup already declares, so there is nothing to measure. */
+@keyframes enter-line {
+  from { transform: translate3d(0, 112%, 0) rotate(2deg); }
+  to   { transform: none; }
+}
+
+.enter-up,
+.enter-fade,
+.enter-right,
+.enter-left,
+.enter-line {
+  animation-duration: 0.82s;
+  animation-timing-function: var(--ease-out-expo);
+  animation-delay: var(--enter-delay, 0s);
+  animation-fill-mode: both;
+}
+
+.enter-up    { animation-name: enter-up; }
+.enter-fade  { animation-name: enter-fade; }
+.enter-right { animation-name: enter-right; }
+.enter-left  { animation-name: enter-left; }
+
+/* Mask + line pair. The negative margin keeps the descender room the clip
+   needs from changing the heading's layout height. */
+.enter-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.enter-line {
+  display: block;
+  animation-name: enter-line;
+  animation-duration: 0.95s;
+}
+
+/* Reduced motion and the still tier already collapse animation duration
+   globally; `both` fill then lands these straight on their end state. */
+
+/* ========================================================================
+   Reveal primitives — GSAP sets the final state; these are the start states.
+   Unprefixed so content is visible if JS never runs.
+   ======================================================================== */
+
+[data-reveal],
+[data-reveal-group] > * {
+  will-change: transform, opacity;
+}
+
+.js [data-reveal="up"],
+.js [data-reveal-group="up"] > * {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.js [data-reveal="fade"],
+.js [data-reveal-group="fade"] > * {
+  opacity: 0;
+}
+.js [data-reveal="left"],
+.js [data-reveal-group="left"] > * {
+  opacity: 0;
+  transform: translateX(-48px);
+}
+.js [data-reveal="right"],
+.js [data-reveal-group="right"] > * {
+  opacity: 0;
+  transform: translateX(48px);
+}
+.js [data-reveal="scale"],
+.js [data-reveal-group="scale"] > * {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.js [data-reveal="clip"],
+.js [data-reveal-group="clip"] > * {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(24px);
+}
+
+/* SplitText output. The mask is what the line slides up out of. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* room for descenders inside the clip */
+}
+
+.js [data-split] {
+  opacity: 0;
+}
+html[data-motion="still"] [data-split] {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-split] {
+    opacity: 1 !important;
+  }
+}
+
+/* ========================================================================
+   Marquee
+   ======================================================================== */
+
+/* Hero shards sweeping down on load. */
+@keyframes shard-drop {
+  from {
+    transform: translateY(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) skewX(-18deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(240%); }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+}
+/* Holding is a decision, not something a passing pointer does: pausing on
+   hover stops the strip every time a cursor crosses it on the way somewhere
+   else, which reads as the page stuttering. Focus is the exception — a
+   keyboard cannot chase a moving target, so tabbing in holds it regardless. */
+.marquee[data-held="1"] .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* The strip is clickable surface, so say so — but not over the tiles, which
+   are links and have their own job. */
+.marquee[data-held] {
+  cursor: pointer;
+}
+.marquee[data-held] a {
+  cursor: default;
+}
+
+/* Edges dissolve rather than cutting, so tiles arrive and leave instead of
+   appearing at a border. */
+.strip-fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  /* mask-repeat defaults to `repeat`, which would tile this gradient across
+     a track several times wider than its own box. */
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.strip-tile {
+  transition:
+    border-color 0.45s var(--ease-out-expo),
+    background-color 0.45s var(--ease-out-expo);
+}
+.strip-tile:hover {
+  border-color: rgb(255 196 0 / 0.6);
+  background-color: var(--color-panel);
+}
+
+/* Reduced motion: the global switch would collapse the animation to its end
+   frame and leave the strip parked half a track to the left. Stop it at the
+   start instead, drop the duplicate half nobody needs to see twice, and let
+   the row be scrolled by hand so all ten are still reachable. */
+html[data-motion="still"] .marquee-track {
+  animation: none !important;
+  transform: none !important;
+}
+html[data-motion="still"] [data-marquee-clone] {
+  display: none;
+}
+html[data-motion="still"] .marquee {
+  overflow-x: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  [data-marquee-clone] {
+    display: none;
+  }
+  .marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ========================================================================
+   Detailing bay — the scroll-driven paint correction panel.
+
+   One custom property carries the whole section. `--cut` is the share of the
+   panel still waiting to be polished: the right inset of the corrected
+   layer's clip, the position of the polisher, and the width of the pass
+   meter all read it, so a frame costs one style write on one element.
+
+   The value here is the no-JS state — a static before/after split, which is
+   the honest fallback for a comparison that cannot animate. Everything else
+   is set by DetailingShowcase, including on the still tier, where the split
+   is what stays on screen.
+   ======================================================================== */
+
+.detail-stage {
+  --cut: 46%;
+}
+
+/* Both gated on data-grab, which DetailingShowcase sets only once the drag
+   handlers are actually wired — so a still-tier or no-JS visitor never gets a
+   grab cursor on a panel that will not move, and `pan-y` never suppresses a
+   horizontal gesture nothing is listening for. Vertical swipes keep scrolling
+   the page; horizontal ones come to the section. */
+.detail-stage[data-grab="1"] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.detail-stage[data-grab="1"][data-held="1"] {
+  cursor: grabbing;
+}
+
+/* A ring that appears under the pointer, so the polisher reads as something
+   you can take hold of before anyone tries. */
+.detail-handle::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 196 0 / 0);
+  transition: border-color 0.3s var(--ease-out-expo);
+}
+.detail-stage:hover .detail-handle::after,
+.detail-handle:focus-visible::after {
+  border-color: rgb(255 196 0 / 0.5);
+}
+
+/* Backing plate. Fast enough that the foam sectors smear into each other,
+   which is the point — a pad you can count the blades on is not working. */
+@keyframes detail-pad {
+  to { transform: rotate(360deg); }
+}
+.detail-pad {
+  animation: detail-pad 0.62s linear infinite;
+}
+
+/* Polish mist off the pad. --mx/--my are set per mote, so they do not all
+   drift along the same line. */
+@keyframes detail-mist {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); }
+  18%  { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(var(--mx, 0), var(--my, -40px), 0) scale(1.6); }
+}
+.detail-mist {
+  animation: detail-mist 1.6s ease-out var(--mist-delay, 0s) infinite;
+}
+
+/* Metallic flake, catching the light now the clear coat lets it through.
+   --flake-peak is set per flake from how much light reaches it, so the field
+   fires along the reflections instead of twinkling evenly over a panel that
+   is mostly dark. */
+@keyframes detail-flake {
+  0%, 100% { opacity: calc(var(--flake-peak, 0.75) * 0.12); }
+  50%      { opacity: var(--flake-peak, 0.75); }
+}
+.detail-flake {
+  animation: detail-flake 2.8s ease-in-out var(--flake-delay, 0s) infinite;
+}
+
+/* A slow specular sweep across the finished half. Without it the gloss reads
+   as a highlight someone painted on rather than a surface. */
+@keyframes detail-sheen {
+  0%        { transform: translateX(-120%) skewX(-14deg); }
+  62%, 100% { transform: translateX(520%) skewX(-14deg); }
+}
+.detail-sheen {
+  animation: detail-sheen 7s var(--ease-in-out-quint) infinite;
+}
+
+/* ---- The payoff ------------------------------------------------------
+
+   One hard glint down the finished panel when the pass reaches the far edge,
+   which is what a corrected one does as you walk past it. The animation is
+   declared only under [data-done="1"], so it exists when the attribute
+   arrives and is gone when it leaves — which is what makes coming back to
+   100% play it again rather than hold a spent keyframe. */
+
+@keyframes detail-glint {
+  0%   { opacity: 0; transform: translateX(-160%) skewX(-16deg); }
+  10%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(1150%) skewX(-16deg); }
+}
+.detail-glint {
+  opacity: 0;
+}
+.detail-stage[data-done="1"] .detail-glint {
+  animation: detail-glint 1.2s var(--ease-out-expo) 1;
+}
+
+/* "As it arrived" and "Done" occupy the same corner; only one is ever true. */
+.detail-label,
+.detail-label-done {
+  transition: opacity 0.45s var(--ease-out-expo);
+}
+.detail-label-done {
+  opacity: 0;
+}
+.detail-stage[data-done="1"] .detail-label {
+  opacity: 0;
+}
+.detail-stage[data-done="1"] .detail-label-done {
+  opacity: 1;
+}
+
+/* The light scatter that makes unpolished paint look milky. Soft-light rather
+   than an overlay, so it lifts the mid-tones without greying the darks. */
+@utility paint-haze {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23h)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+/* ---- Stage rail ------------------------------------------------------ */
+
+/* Each pass lights as the polisher reaches it. The section writes data-on;
+   everything below is the transition that makes that read as ignition. */
+.detail-step {
+  transition: background-color 0.5s var(--ease-out-expo);
+}
+.detail-step[data-on="1"] {
+  background-color: var(--color-panel);
+}
+
+.detail-dot {
+  transform: scale(0.55);
+  transition:
+    background-color 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo);
+}
+.detail-step[data-on="1"] .detail-dot {
+  background-color: var(--color-amber);
+  box-shadow: 0 0 16px rgb(255 196 0 / 0.65);
+  transform: scale(1);
+}
+
+.detail-step-n,
+.detail-step-title {
+  transition: color 0.45s var(--ease-out-expo);
+}
+.detail-step[data-on="1"] .detail-step-n {
+  color: #fff;
+}
+.detail-step[data-on="1"] .detail-step-title {
+  color: var(--color-amber);
+}
+
+/* ========================================================================
+   Paint protection — water on two surfaces.
+
+   The counterpart to the detailing bay, and deliberately on a different
+   clock: nothing here answers to the scroll, because what a coating changes
+   is not how the paint looks the day you collect it but what happens every
+   time it rains afterwards. These run on their own and ship no JavaScript.
+   ======================================================================== */
+
+/* A bead beating surface tension and going. Ease-in because water
+   accelerates once it starts, and the long tail on the cycle is what keeps
+   the panel from looking like a screensaver — most of the time most of the
+   drops are just sitting there. */
+@keyframes bead-run {
+  0%, 62%  { transform: translateY(0); opacity: 1; }
+  96%      { transform: translateY(560px); opacity: 1; }
+  100%     { transform: translateY(560px); opacity: 0; }
+}
+.bead-run {
+  animation: bead-run calc(var(--run-dur, 3s) * 6) cubic-bezier(0.55, 0, 0.85, 0.4)
+    var(--run-delay, 0s) infinite;
+}
+
+/* The ring a drop leaves when it dries where it sat. Slow, and never quite
+   gone — the uncoated half accumulates what the coated half never gets. */
+@keyframes spot-dry {
+  0%, 8%   { opacity: 0; }
+  46%, 88% { opacity: 1; }
+  100%     { opacity: 0; }
+}
+.spot-dry {
+  opacity: 0;
+  animation: spot-dry 16s ease-in-out var(--dry-delay, 0s) infinite;
+}
+
+/* Reduced motion freezes the animations through the global rule below, which
+   would leave every bead mid-fall and every ring invisible. Hold the frame
+   that still carries the argument instead: drops where they started, rings
+   showing. */
+html[data-motion="still"] .bead-run,
+html[data-motion="still"] .spot-dry {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bead-run,
+  .spot-dry {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ========================================================================
+   Process rail — the line a job runs along.
+
+   Start states live here rather than in the component for the same reason
+   the scroll reveals do: GSAP arrives a dynamic import late, so the section
+   has to paint hidden and be released, and a visitor with no JavaScript has
+   to get the finished layout instead of a screen of invisible text. The
+   component sets data-shown once it has taken control, or on its failsafe.
+   ======================================================================== */
+
+.js .proc:not([data-shown]) [data-rail-h] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.js .proc:not([data-shown]) [data-rail-v],
+.js .proc:not([data-shown]) [data-drop] {
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+.js .proc:not([data-shown]) [data-core] {
+  transform: scale(0.25);
+}
+/* The signal belongs here rather than with the scaled elements: its own
+   keyframes own its transform, so only opacity can hold it back. Left out of
+   this list it ran visibly along an undrawn rail for the second before GSAP
+   landed. */
+.js .proc:not([data-shown]) [data-num],
+.js .proc:not([data-shown]) [data-body],
+.js .proc:not([data-shown]) [data-detail],
+.js .proc:not([data-shown]) [data-pulse],
+.js .proc:not([data-shown]) [data-signal] {
+  opacity: 0;
+}
+.js .proc:not([data-shown]) [data-title] {
+  transform: translateY(115%);
+}
+
+/* The groove the rail is sunk into: a dark channel with a lit top edge, so
+   the live part reads as something filling a recess rather than a line
+   drawn over the background. */
+.proc-groove {
+  background: var(--color-void);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    inset 0 -1px 0 rgb(0 0 0 / 0.9);
+}
+
+.proc-rail {
+  box-shadow: 0 0 14px rgb(255 122 0 / 0.45);
+}
+
+/* The signal that runs the line once it is live. This is the only thing
+   still moving after the sequence has played — enough to say the line is
+   open, little enough to ignore. */
+@keyframes proc-signal {
+  0%        { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(1500%); }
+}
+.proc-signal {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
+  animation: proc-signal 7s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+/* ---- Stations -------------------------------------------------------- */
+
+/* A ring machined into the panel, with the core sitting down inside it. */
+.proc-station {
+  background: radial-gradient(circle at 42% 34%, #1b1b20 0%, #0b0b0e 70%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 -1px 2px rgb(0 0 0 / 0.9),
+    0 0 0 1px var(--color-line-bright);
+}
+
+.proc-core {
+  background: var(--color-line-bright);
+  transition:
+    background-color 0.5s var(--ease-out-expo),
+    box-shadow 0.5s var(--ease-out-expo);
+}
+.proc-step[data-on="1"] .proc-core {
+  background: var(--color-amber);
+  box-shadow: 0 0 12px rgb(255 196 0 / 0.85);
+}
+
+/* The shock ring a station throws as it lights, once. */
+.proc-pulse {
+  border: 1px solid rgb(255 196 0 / 0.75);
+}
+
+.proc-drop {
+  width: 1px;
+  background: linear-gradient(180deg, rgb(255 196 0 / 0.5), rgb(255 196 0 / 0));
+}
+
+/* ---- Cards ----------------------------------------------------------- */
+
+/* The numeral is the step's status light: a ghost until the line reaches
+   it, then struck through with the logo's ramp. Large type only — the red
+   end of that ramp is too dark to read at small sizes. */
+.proc-num {
+  color: var(--color-line);
+  transition: color 0.6s var(--ease-out-expo);
+}
+.proc-step[data-on="1"] .proc-num {
+  background-image: var(--gradient-flare);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The detail note hangs off a hairline that warms as the step lights. */
+.proc-detail {
+  border-left: 1px solid var(--color-line);
+  transition: border-color 0.6s var(--ease-out-expo);
+}
+.proc-step[data-on="1"] .proc-detail {
+  border-left-color: rgb(255 196 0 / 0.45);
+}
+
+/* Reduced motion gets the finished frame and nothing else: the component
+   skips the timeline entirely on that tier, and the signal stops running. */
+html[data-motion="still"] .proc-signal {
+  animation: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .proc-signal {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ========================================================================
+   Offers ledger — rows, not cards.
+   ======================================================================== */
+
+/* The row warms rather than lifting. A card that rises on hover needs a
+   shadow to sit in, and there is nothing behind these but a rule. */
+.offer-row {
+  transition: background-color 0.45s var(--ease-out-expo);
+}
+.offer-row:hover {
+  background-color: var(--color-panel);
+}
+
+/* The discount figure is the loudest thing in the row, so it only needs to
+   acknowledge the pointer, not perform for it. */
+.offer-figure {
+  transition: transform 0.45s var(--ease-out-expo);
+  transform-origin: left center;
+}
+.offer-row:hover .offer-figure {
+  transform: scale(1.05);
+}
+
+/* ========================================================================
+   Motion tiers — the global off switch.
+   ======================================================================== */
+
+html[data-motion="still"] *,
+html[data-motion="still"] *::before,
+html[data-motion="still"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="still"] [data-reveal],
+html[data-motion="still"] [data-reveal-group] > * {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+html[data-motion="still"] .grain::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-reveal],
+  [data-reveal-group] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

@@ -1,0 +1,461 @@
+{
+ "_readme": "pricingType: fixed | from | range | quote. status: active | hidden. All prices are DEMO values — replace with real ones. The 'art' field selects the generated artwork motif; add an 'image' field pointing at /assets/services/your-photo.jpg on any service to use a real photo instead.",
+ "categories": [
+  "Mechanical and Repairs",
+  "General Service and Maintenance",
+  "Painting and Bodywork",
+  "Ceramic Coating and Paint Protection",
+  "Detailing and Cleaning",
+  "ECU and Performance Tuning",
+  "Modifications and Conversions",
+  "Interior and Exterior Upgrades",
+  "Electrical and AC Services",
+  "Accessories and Custom Work"
+ ],
+ "services": [
+  {
+   "id": "mechanical-diagnostics",
+   "name": "Mechanical Repairs and Diagnostics",
+   "shortName": "Mechanical & Diagnostics",
+   "category": "Mechanical and Repairs",
+   "art": "mechanical",
+   "tagline": "Find the fault before you pay for the fix.",
+   "shortDescription": "Fault finding and repair for engine, suspension, brakes and drivetrain.",
+   "fullDetails": "Electronic scan and physical inspection to isolate the actual fault across engine, suspension, braking and drivetrain systems, followed by the repair itself. You get a written estimate before any work begins, so you decide what gets fixed now and what can wait.",
+   "image": "/assets/services/mechanical-diagnostics.jpg",
+   "pricingType": "quote",
+   "startingPrice": null,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "Depends on fault",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Scan-tool diagnosis instead of guesswork",
+    "Written estimate before any work starts",
+    "Repair priorities ranked by safety"
+   ],
+   "included": [
+    "Electronic diagnostic scan",
+    "Physical inspection",
+    "Written estimate",
+    "Post-repair road test"
+   ],
+   "steps": [
+    "Describe the symptom on WhatsApp",
+    "Scan and inspection",
+    "Estimate and your approval",
+    "Repair, test and handover"
+   ],
+   "notes": "Diagnosis is quoted separately from parts.",
+   "offerIds": [],
+   "status": "active",
+   "featured": true,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "general-service",
+   "name": "General Car Service",
+   "shortName": "General Service",
+   "category": "General Service and Maintenance",
+   "art": "service",
+   "tagline": "The routine that keeps the big bills away.",
+   "shortDescription": "Routine servicing to keep your car reliable.",
+   "fullDetails": "Scheduled maintenance covering engine oil and filter, fluid levels, brakes, tyres, battery and a multi-point health check. Anything found outside the standard scope is reported with a price before it is touched.",
+   "image": "/assets/services/general-service.jpg",
+   "pricingType": "from",
+   "startingPrice": 3500,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "Same day",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Same-day turnaround on most cars",
+    "Multi-point health report included",
+    "Wear items flagged before they fail"
+   ],
+   "included": [
+    "Engine oil and filter change",
+    "All fluid level top-up",
+    "Multi-point inspection",
+    "Health report at handover"
+   ],
+   "steps": [
+    "Book a slot on WhatsApp",
+    "Service and inspection",
+    "Report on anything extra found",
+    "Collection"
+   ],
+   "notes": "Parts beyond the standard service kit are charged separately.",
+   "offerIds": [
+    "service-promo"
+   ],
+   "status": "active",
+   "featured": true,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "painting-bodywork",
+   "name": "Painting and Bodywork",
+   "shortName": "Paint & Body",
+   "category": "Painting and Bodywork",
+   "art": "painting",
+   "tagline": "Panel work that disappears into the original.",
+   "shortDescription": "Dent removal, panel and full-body painting with colour matching.",
+   "fullDetails": "Dent and damage repair through to single-panel respray or a full-body colour change, with the paint mixed to match the car's existing finish. Surface preparation is the part that decides how the result ages, so it is where most of the time goes.",
+   "image": "/assets/services/painting-bodywork.jpg",
+   "pricingType": "quote",
+   "startingPrice": null,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "3 – 10 days",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Colour matched to the car's current finish",
+    "Full surface prep, not a cover-up coat",
+    "Panel-by-panel pricing you can stage"
+   ],
+   "included": [
+    "Dent and damage repair",
+    "Surface preparation",
+    "Colour matching and spray",
+    "Cut, polish and finishing"
+   ],
+   "steps": [
+    "Send photos of the damage",
+    "Inspection and panel-wise quote",
+    "Prep, paint and cure",
+    "Finishing and handover"
+   ],
+   "notes": "Price depends on the number of panels and the extent of damage.",
+   "offerIds": [],
+   "status": "active",
+   "featured": true,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "ceramic-coating",
+   "name": "Ceramic Coating",
+   "shortName": "Ceramic Coating",
+   "category": "Ceramic Coating and Paint Protection",
+   "art": "ceramic",
+   "tagline": "Lock in the gloss. Make washing easy.",
+   "shortDescription": "Long-lasting gloss and protection for your paint.",
+   "fullDetails": "Paint correction to remove swirls and light scratches, then a ceramic layer bonded to the clear coat for gloss, hydrophobic behaviour and easier washing. The correction stage is what makes the coating worth applying — coating over defects simply seals them in.",
+   "image": "/assets/services/ceramic-coating.jpg",
+   "pricingType": "range",
+   "startingPrice": 15000,
+   "fixedPrice": null,
+   "maxPrice": 45000,
+   "duration": "2 – 4 days",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Paint correction before coating, always",
+    "Water beads off, so washing gets faster",
+    "Packages scaled to car size and budget"
+   ],
+   "included": [
+    "Decontamination wash",
+    "Paint correction",
+    "Ceramic coating application",
+    "Curing and aftercare guidance"
+   ],
+   "steps": [
+    "Share your car and paint condition",
+    "Paint inspection and package quote",
+    "Correction and coating",
+    "Curing, then handover with aftercare"
+   ],
+   "notes": "Final price depends on the package chosen and the size and condition of the car.",
+   "offerIds": [
+    "ceramic-season"
+   ],
+   "status": "active",
+   "featured": true,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "detailing",
+   "name": "Detailing and Deep Cleaning",
+   "shortName": "Detailing",
+   "category": "Detailing and Cleaning",
+   "art": "detailing",
+   "tagline": "Showroom condition, inside and out.",
+   "shortDescription": "Interior and exterior deep clean with a showroom finish.",
+   "fullDetails": "A full interior and exterior reset: exterior wash, clay decontamination and polish, and an interior deep clean covering seats, carpets, roof lining, vents and trim. Suited to pre-sale preparation or an annual refresh.",
+   "image": "/assets/services/detailing.jpg",
+   "pricingType": "from",
+   "startingPrice": 2500,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "1 day",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Interior and exterior in a single visit",
+    "Clay and polish, not just a wash",
+    "Ideal before selling or after monsoon"
+   ],
+   "included": [
+    "Exterior wash and clay bar",
+    "Machine polish",
+    "Interior vacuum and shampoo",
+    "Trim, vent and glass treatment"
+   ],
+   "steps": [
+    "Tell us the car and its condition",
+    "Package confirmation",
+    "Full detail",
+    "Collection"
+   ],
+   "notes": "Heavy staining, pet hair or mould removal may be charged extra.",
+   "offerIds": [
+    "detail-combo"
+   ],
+   "status": "active",
+   "featured": true,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "ecu-tuning",
+   "name": "ECU and Performance Tuning",
+   "shortName": "ECU Tuning",
+   "category": "ECU and Performance Tuning",
+   "art": "tuning",
+   "tagline": "More usable power, not just a bigger number.",
+   "shortDescription": "Custom tuning for performance and drivability.",
+   "fullDetails": "ECU remapping aimed at throttle response, mid-range pull and drivability rather than a headline figure alone. The car is checked for mechanical health first, tuned, then road tested, because a tune on a car with underlying faults is a bad idea.",
+   "image": "/assets/services/ecu-tuning.jpg",
+   "pricingType": "quote",
+   "startingPrice": null,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "1 – 2 days",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Health check before any map is written",
+    "Tuned for drivability, not just peak figures",
+    "Road tested before handover"
+   ],
+   "included": [
+    "Pre-tune mechanical check",
+    "ECU read and custom map",
+    "Road test and refinement"
+   ],
+   "steps": [
+    "Share your car, engine and any existing mods",
+    "Mechanical check and feasibility",
+    "Tune and road test",
+    "Handover with notes"
+   ],
+   "notes": "Supported vehicles only. A tune may affect your manufacturer warranty, so please confirm before booking.",
+   "offerIds": [],
+   "status": "active",
+   "featured": false,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "modifications",
+   "name": "Modifications and Conversions",
+   "shortName": "Modifications",
+   "category": "Modifications and Conversions",
+   "art": "mods",
+   "tagline": "Built around your car, not a catalogue.",
+   "shortDescription": "Custom builds and conversions planned around your car.",
+   "fullDetails": "Custom build work and conversions planned from the car outwards, covering body, lighting, stance, interior or a full themed build. Planning comes first so the parts, the budget and the timeline are agreed before anything is cut or fitted.",
+   "image": "/assets/services/modifications.jpg",
+   "pricingType": "quote",
+   "startingPrice": null,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "Varies with scope",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Plan and budget agreed before work starts",
+    "Staged builds so you can spread the cost",
+    "One team across body, electrical and trim"
+   ],
+   "included": [
+    "Consultation and build plan",
+    "Parts sourcing guidance",
+    "Fabrication and fitting",
+    "Final fit and finish"
+   ],
+   "steps": [
+    "Share your idea and reference photos",
+    "Build plan and staged quote",
+    "Build",
+    "Review and handover"
+   ],
+   "notes": "Compliance with motor vehicle regulations is the owner's responsibility.",
+   "offerIds": [],
+   "status": "active",
+   "featured": false,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "interior-upgrades",
+   "name": "Interior and Exterior Upgrades",
+   "shortName": "Interior & Exterior",
+   "category": "Interior and Exterior Upgrades",
+   "art": "interior",
+   "tagline": "Change how the car feels every morning.",
+   "shortDescription": "Seat covers, trims, lighting and styling upgrades.",
+   "fullDetails": "Upholstery, seat covers, dashboard and door trim, ambient and functional lighting, and exterior styling parts. You pick the material and finish from samples before anything is ordered.",
+   "image": "/assets/services/interior-upgrades.jpg",
+   "pricingType": "from",
+   "startingPrice": 5000,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "1 – 3 days",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Material and finish chosen from samples",
+    "Trim fitted properly, not just draped on",
+    "Interior and exterior handled together"
+   ],
+   "included": [
+    "Material selection",
+    "Fitting and trimming",
+    "Finishing and clean-up"
+   ],
+   "steps": [
+    "Tell us the car and the look you want",
+    "Samples and quote",
+    "Fitting",
+    "Handover"
+   ],
+   "notes": "Material cost is quoted separately from fitting.",
+   "offerIds": [],
+   "status": "active",
+   "featured": false,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "electrical-ac",
+   "name": "Electrical and AC Services",
+   "shortName": "Electrical & AC",
+   "category": "Electrical and AC Services",
+   "art": "electrical",
+   "tagline": "Cold air and clean wiring, both sorted.",
+   "shortDescription": "Wiring fixes, battery checks, AC gas and cooling repair.",
+   "fullDetails": "Electrical fault tracing, wiring repair, battery and alternator checks, plus air-conditioning diagnosis, gas top-up and cooling performance repair. Chennai heat is hard on AC systems, so leak testing is part of the job rather than a simple refill.",
+   "image": "/assets/services/electrical-ac.jpg",
+   "pricingType": "from",
+   "startingPrice": 1500,
+   "fixedPrice": null,
+   "maxPrice": null,
+   "duration": "Same day",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Leak test before any gas refill",
+    "Wiring repaired, not just taped",
+    "Same-day on most common faults"
+   ],
+   "included": [
+    "Electrical fault diagnosis",
+    "AC performance and leak test",
+    "Repair and gas charge",
+    "Post-repair verification"
+   ],
+   "steps": [
+    "Describe the fault on WhatsApp",
+    "Diagnosis",
+    "Quote and repair",
+    "Cooling test and handover"
+   ],
+   "notes": "Compressor, condenser or major part replacement is charged separately.",
+   "offerIds": [],
+   "status": "active",
+   "featured": false,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  },
+  {
+   "id": "accessories",
+   "name": "Accessories Installation",
+   "shortName": "Accessories",
+   "category": "Accessories and Custom Work",
+   "art": "accessories",
+   "tagline": "Fitted properly, wired properly.",
+   "shortDescription": "Fitment of dashcams, sensors, mats and more.",
+   "fullDetails": "Supply and fitment of dashcams, parking sensors and cameras, infotainment, floor mats, roof rails and other accessories, wired cleanly into the car's looms rather than spliced in roughly.",
+   "image": "/assets/services/accessories.jpg",
+   "pricingType": "fixed",
+   "startingPrice": 999,
+   "fixedPrice": 999,
+   "maxPrice": null,
+   "duration": "1 – 3 hours",
+   "vehicleTypes": [
+    "Hatchback",
+    "Sedan",
+    "SUV"
+   ],
+   "benefits": [
+    "Clean, concealed wiring",
+    "Most fitments done while you wait",
+    "Bring your own accessory or buy through us"
+   ],
+   "included": [
+    "Fitting",
+    "Wiring and concealment",
+    "Testing and demonstration"
+   ],
+   "steps": [
+    "Tell us the accessory and your car",
+    "Fitment slot confirmed",
+    "Fitting and testing",
+    "Walkthrough and handover"
+   ],
+   "notes": "Fitment charge only. The accessory itself is priced separately.",
+   "offerIds": [],
+   "status": "active",
+   "featured": false,
+   "priceConfirmed": false,
+   "durationConfirmed": false
+  }
+ ],
+ "_pricing": "priceConfirmed / durationConfirmed are false until the workshop confirms the real figure. While false the cluster shows ON QUOTATION and hides the duration, so no unconfirmed number is presented to a customer as a commitment. Set a service's flag to true once its price is real."
+}
